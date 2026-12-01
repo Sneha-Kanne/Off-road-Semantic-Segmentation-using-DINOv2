@@ -85,7 +85,7 @@ To run the alternative v2 training pipeline:
 python train_segmentation_v2.py
 ```
 
-It writes training output to `train_stats_v2/`, saves the best head as `segmentation_head_v2_best.pth`, and saves the final head as `segmentation_head.pth`.
+It creates `train_stats_v2/`, saves the best head as `segmentation_head_v2_best.pth`, and saves the final head as `segmentation_head.pth`. The v2 script does not currently write the plots or metrics summary that the original training script writes.
 
 **Checkpoint compatibility:** `test_segmentation.py` implements only the original ConvNeXt-style head. The v2 script uses a different head and a ViT-B backbone, so its checkpoints cannot be loaded by that evaluator even though v2 also writes a file named `segmentation_head.pth`. V2 computes validation IoU during training, but this repository does not currently include a separate evaluator for v2 checkpoints.
 
