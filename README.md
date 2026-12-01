@@ -96,10 +96,7 @@ Both pipelines use CUDA when available and otherwise run on CPU. Training can re
 After training the original pipeline, run:
 
 ```bash
-python test_segmentation.py \
-  --model_path segmentation_head.pth \
-  --data_dir ../Offroad_Segmentation_testImages \
-  --output_dir predictions
+python test_segmentation.py --model_path segmentation_head.pth --data_dir ../Offroad_Segmentation_testImages --output_dir predictions
 ```
 
 The evaluator uses the DINOv2 ViT-S/14 backbone and saves:
